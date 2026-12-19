@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@source "../../../shared";
+
+@theme static {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Ocean — biru muda sebagai warna utama (primary) */
+  --color-ocean-50: #f0f8ff;
+  --color-ocean-100: #e0f2fe;
+  --color-ocean-200: #bae6fd;
+  --color-ocean-300: #7dd3fc;
+  --color-ocean-400: #38bdf8;
+  --color-ocean-500: #0369a1;
+  --color-ocean-600: #075985;
+  --color-ocean-700: #0c4a6e;
+  --color-ocean-800: #0b3c59;
+  --color-ocean-900: #082f49;
+  --color-ocean-950: #041e30;
+
+  /* Navy — biru tua sebagai warna sekunder (secondary) */
+  --color-navy-50: #f2f6fc;
+  --color-navy-100: #e3ebf7;
+  --color-navy-200: #c5d7ef;
+  --color-navy-300: #98bbe3;
+  --color-navy-400: #6598d2;
+  --color-navy-500: #2c6ab5;
+  --color-navy-600: #1f5398;
+  --color-navy-700: #1b437b;
+  --color-navy-800: #173761;
+  --color-navy-900: #122b4d;
+  --color-navy-950: #0b1f3f;
+
+  /* WhatsApp — hijau tombol pesan dengan kontras teks yang aman */
+  --color-whatsapp-50: #eefbf3;
+  --color-whatsapp-100: #d6f5e3;
+  --color-whatsapp-200: #b0eacb;
+  --color-whatsapp-300: #7bd9aa;
+  --color-whatsapp-400: #3fc486;
+  --color-whatsapp-500: #0f7a40;
+  --color-whatsapp-600: #0b6434;
+  --color-whatsapp-700: #0a512d;
+  --color-whatsapp-800: #084124;
+  --color-whatsapp-900: #07351f;
+  --color-whatsapp-950: #031d10;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 8s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+@layer theme {
+  :root,
+  .light {
+    --ui-container: 80rem;
+    --ui-radius: 0.375rem;
+
+    --ui-text-dimmed: var(--ui-color-neutral-500);
+    --ui-text-muted: var(--ui-color-neutral-600);
+    --ui-text-highlighted: var(--ui-color-neutral-950);
+    --ui-border-muted: color-mix(in oklab, var(--ui-color-neutral-100), var(--ui-color-neutral-200));
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: #fff;
+  }
+
+  ::selection {
+    background-color: var(--color-ocean-200);
+    color: var(--color-navy-950);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
