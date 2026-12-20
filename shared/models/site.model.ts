@@ -103,13 +103,13 @@ export const siteConfig: SiteConfig = {
   url: 'https://tokoudayana.biz.id',
   logoPath: '/icon-512.png',
   phone: {
-    display: '+62 812-3777-7748',
-    e164: '+6281237777748',
-    href: 'tel:+6281237777748'
+    display: '+62 812-3956-054',
+    e164: '+628123956054',
+    href: 'tel:+628123956054'
   },
   whatsapp: {
-    number: '6281237777748',
-    display: '+62 812-3777-7748'
+    number: '628123956054',
+    display: '+62 812-3956-054'
   },
   address: {
     street: 'Jl. P.B. Sudirman No. 57',

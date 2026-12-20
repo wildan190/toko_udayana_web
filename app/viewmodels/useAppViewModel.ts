@@ -1,3 +1,4 @@
+import { renderSVG } from 'uqr'
 import { udayanaApp } from '#shared/models/app.model'
 import { formatRupiah } from '#shared/utils/site'
 
@@ -31,6 +32,23 @@ export function useAppViewModel() {
     return `Unduh ${app.name} untuk ${app.download.platform} (${app.download.fileSize})`
   })
 
+  /**
+   * Gambar QR (data URL) untuk metode unduh alternatif lewat pindai kamera ponsel.
+   * Digenerate langsung dari tautan unduh aplikasi agar selalu sinkron.
+   */
+  const downloadQrUrl = computed(() => {
+    if (!isAvailable.value) {
+      return ''
+    }
+    const svg = renderSVG(downloadUrl.value, {
+      ecc: 'M',
+      border: 2,
+      blackColor: '#0b1f3f',
+      whiteColor: '#ffffff'
+    })
+    return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`
+  })
+
   const previewProducts = computed(() => products.value.slice(0, 4).map(product => ({
     id: product.id,
     name: product.name,
@@ -54,6 +72,7 @@ export function useAppViewModel() {
     downloadMeta,
     downloadAriaLabel,
     downloadUrl,
+    downloadQrUrl,
     previewProducts,
     previewCategories
   }

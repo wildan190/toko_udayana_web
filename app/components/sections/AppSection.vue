@@ -8,6 +8,7 @@ const {
   downloadMeta,
   downloadAriaLabel,
   downloadUrl,
+  downloadQrUrl,
   previewProducts,
   previewCategories
 } = useAppViewModel()
@@ -77,7 +78,7 @@ const {
               </li>
             </ul>
 
-            <div class="mx-auto mt-8 max-w-md lg:mx-0">
+            <div class="mx-auto mt-8 max-w-lg lg:mx-0">
               <component
                 :is="isAvailable ? 'a' : 'div'"
                 :href="isAvailable ? downloadUrl : undefined"
@@ -116,6 +117,40 @@ const {
                   class="ms-auto size-5 shrink-0 text-primary-700 transition-transform group-hover:translate-y-0.5"
                 />
               </component>
+
+              <!-- Metode unduh alternatif: pindai QR -->
+              <a
+                v-if="isAvailable"
+                :href="downloadUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                :aria-label="`Pindai QR atau klik untuk mengunduh ${app.name}`"
+                class="mt-3 flex flex-col items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 text-center backdrop-blur-sm transition-colors hover:border-primary-300/40 hover:bg-white/10 sm:flex-row sm:text-left"
+              >
+                <span class="shrink-0 rounded-2xl bg-white p-2 shadow-lg shadow-secondary-950/30">
+                  <img
+                    :src="downloadQrUrl"
+                    :alt="`QR unduhan aplikasi ${app.name}`"
+                    width="384"
+                    height="384"
+                    loading="lazy"
+                    decoding="async"
+                    class="size-44"
+                  >
+                </span>
+                <span class="min-w-0">
+                  <span class="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-primary-200 uppercase">
+                    <UIcon name="i-lucide-scan-line" class="size-3.5" />
+                    Metode Lain
+                  </span>
+                  <span class="mt-1.5 block text-sm font-extrabold text-white">
+                    Pindai QR dengan kamera ponsel
+                  </span>
+                  <span class="mt-1 block text-xs/5 text-primary-100/70">
+                    Arahkan kamera ke QR untuk langsung mengunduh {{ app.name }} tanpa mengetik apa pun.
+                  </span>
+                </span>
+              </a>
             </div>
 
             <p class="mx-auto mt-4 flex max-w-md items-start justify-center gap-2 text-left text-xs/5 text-primary-100/60 lg:mx-0 lg:justify-start">

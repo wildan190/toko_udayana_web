@@ -60,7 +60,7 @@ const downloadLabel = computed(() => isAvailable.value ? 'Unduh Aplikasi' : 'Apl
             {{ site.description }}
           </p>
 
-          <div class="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row lg:justify-start">
+          <div class="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-stretch lg:justify-start">
             <UButton
               size="xl"
               color="success"
@@ -69,7 +69,7 @@ const downloadLabel = computed(() => isAvailable.value ? 'Unduh Aplikasi' : 'Apl
               :to="generalWhatsAppUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="justify-center rounded-xl px-6 font-bold shadow-lg shadow-secondary-950/40"
+              class="justify-center rounded-xl px-6 font-bold shadow-lg shadow-secondary-950/40 sm:flex-1"
             />
             <UButton
               size="xl"
@@ -78,7 +78,7 @@ const downloadLabel = computed(() => isAvailable.value ? 'Unduh Aplikasi' : 'Apl
               trailing-icon="i-lucide-arrow-down"
               label="Lihat Katalog Produk"
               to="/#produk"
-              class="justify-center rounded-xl border-white/25 bg-white/5 px-6 font-semibold text-white hover:bg-white/10"
+              class="justify-center rounded-xl border-white/25 bg-white/5 px-6 font-semibold text-white hover:bg-white/10 sm:flex-1"
             />
             <UButton
               size="xl"
