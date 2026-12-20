@@ -1,6 +1,9 @@
 <script setup lang="ts">
 const { site, generalWhatsAppUrl, ratingLabel } = useSiteViewModel()
 const { heroHighlights } = useHomeViewModel()
+const { isAvailable, downloadUrl, downloadAriaLabel } = useAppViewModel()
+
+const downloadLabel = computed(() => isAvailable.value ? 'Unduh Aplikasi' : 'Aplikasi Segera Hadir')
 </script>
 
 <template>
@@ -76,6 +79,20 @@ const { heroHighlights } = useHomeViewModel()
               label="Lihat Katalog Produk"
               to="/#produk"
               class="justify-center rounded-xl border-white/25 bg-white/5 px-6 font-semibold text-white hover:bg-white/10"
+            />
+            <UButton
+              size="xl"
+              :color="isAvailable ? 'primary' : 'neutral'"
+              :variant="isAvailable ? 'solid' : 'outline'"
+              icon="i-lucide-download"
+              :label="downloadLabel"
+              :to="isAvailable ? downloadUrl : undefined"
+              :disabled="!isAvailable"
+              :aria-label="downloadAriaLabel"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="justify-center rounded-xl px-6 font-bold shadow-lg shadow-secondary-950/40"
+              :class="!isAvailable && 'border-white/25 bg-white/5 text-white/80'"
             />
           </div>
 
